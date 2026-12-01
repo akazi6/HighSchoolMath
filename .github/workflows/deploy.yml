@@ -1,30 +1,36 @@
-名前: GitHub Pagesへのデプロイ
 
-について：
-  プッシュ:
-    ブランチ:
-      - メイン
+        uses: actions/deploy-pages@v4
 
-権限:
-  内容：読む
-  ページ：書き込み
+name: Deploy to GitHub Pages
+
+on:
+  push:
+    branches:
+      - main
+
+permissions:
+  contents: read
+  pages: write
   id-token: write
 
-求人情報：
-  デプロイ:
-    実行環境: ubuntu-latest
-    環境:
-      名前: github-pages
-      URL: ${{ steps.deployment.outputs.page_url }}
-    手順：
-      - 名前: チェックアウト
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Checkout
         uses: actions/checkout@v6
-      - 名前: 設定ページ
-        使用箇所: actions/configure-pages@v5
-      - 名前: 成果物をアップロードする
+
+      - name: Setup Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload artifact
         uses: actions/upload-pages-artifact@v4
-        で：
-          パス: '.'
-      - 名前: GitHub Pages にデプロイする
+        with:
+          path: '.'
+
+      - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
